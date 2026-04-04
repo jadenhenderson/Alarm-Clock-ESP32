@@ -8,7 +8,8 @@ const int segmentPins[8] = {12,25,33,14,32,27,26,13}; // A–G, DP original {13,
 const int digitPins[4] = {5,4,2,18};
 const int buttonPin = 21;
 const int buzzerPin = 19;
-const int alarmTime = 800;
+const int alarmTime = 745;
+const int secondAlarm = 800;
 
 bool buttonPressed = true;
 /*
@@ -140,10 +141,10 @@ void loop() {
       currentTimeNumber = hour * 100 + minute;
 
       int militaryTime = timeinfo.tm_hour * 100 + minute;
-      if (militaryTime == alarmTime && debounce){
+      if ((militaryTime == alarmTime || militaryTime == secondAlarm) && debounce){
         buttonPressed = false;
         debounce = false;
-      } else if (militaryTime != alarmTime)
+      } else if (militaryTime != alarmTime && militaryTime != secondAlarm)
       {
         debounce = true;
       }
